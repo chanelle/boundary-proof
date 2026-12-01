@@ -224,3 +224,28 @@ class TestCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestInputValidation(unittest.TestCase):
+    """Malformed identities must fail with a clear message, not a TypeError
+    deep in severity scoring (found during Authority Teardown #1)."""
+
+    def _doc(self, enables):
+        doc = load("f01_aligned.json")
+        doc["identities"] = [{"id": "svc", "granted_by": "platform",
+                              "enables": enables, "observed": "UNKNOWN"}]
+        return doc
+
+    def test_list_enables_rejected_clearly(self):
+        with self.assertRaises(ValueError) as cm:
+            engine.run(self._doc(["read", "write"]), policy=AUTO)
+        self.assertIn("single verb string", str(cm.exception))
+
+    def test_unknown_verb_rejected(self):
+        with self.assertRaises(ValueError) as cm:
+            engine.run(self._doc("teleport"), policy=AUTO)
+        self.assertIn("must be one of", str(cm.exception))
+
+    def test_valid_identity_still_runs(self):
+        a = engine.run(self._doc("execute"), policy=AUTO)
+        self.assertTrue(a.findings or a.mismatches is not None)

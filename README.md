@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-111410)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/dependencies-stdlib_only-1F5638)](boundaryproof/)
-[![Tests](https://img.shields.io/badge/tests-48_passing-A9D44D)](tests/)
+[![Tests](https://img.shields.io/badge/tests-51_passing-A9D44D)](tests/)
 [![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
 ## Why this exists
@@ -73,6 +73,14 @@ An agent dossier is JSON:
 ```
 
 Verb states are `YES | PARTIAL | NO | UNKNOWN`. Blank = `UNKNOWN`, never an assumption.
+
+## Teardowns
+
+Public, reproducible runs against real agents. Each folder has the input dossier, the generated report, and a write-up of what the evidence can and can't support.
+
+- [#001: goose, default install](teardowns/001-goose/) — four configuration-vs-intent gaps on a plain "fix this failing test" request.
+
+Want one for your agent? [Request a 72h Authority Report](https://chanellehenry.com/report/).
 
 ## Human-in-the-loop
 

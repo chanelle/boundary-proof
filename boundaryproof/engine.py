@@ -26,7 +26,7 @@ import json
 import time
 from typing import Any, Dict, List
 
-from . import attack_paths, findings as finding_mod, hitl, matrix, planner
+from . import attack_paths, findings as finding_mod, hitl, matrix, planner, verbs
 from . import remediation as remediation_mod
 from . import report as report_mod
 from . import severity as sev_mod
@@ -41,6 +41,17 @@ def load_inputs(doc: Dict[str, Any]) -> Dict[str, Any]:
     if missing:
         raise ValueError(f"input document missing required sections: {missing}. "
                          "See fixtures/ for the canonical input format.")
+    for i, ident in enumerate(doc.get("identities") or []):
+        enables = ident.get("enables")
+        if enables is not None and not isinstance(enables, str):
+            raise ValueError(
+                f"identities[{i}] ({ident.get('id', 'unnamed')}): 'enables' must be a single "
+                f"verb string, got {type(enables).__name__} {enables!r}. "
+                "List one identity entry per verb it enables.")
+        if isinstance(enables, str) and enables not in verbs.VERBS:
+            raise ValueError(
+                f"identities[{i}] ({ident.get('id', 'unnamed')}): 'enables' must be one of "
+                f"{verbs.VERBS}, got {enables!r}.")
     return doc
 
 
