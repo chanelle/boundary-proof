@@ -126,7 +126,7 @@ See `KNOWN_LIMITATIONS.md`. The honest headline: v0.1 reasons over *described* a
 boundaryproof/   the engine (13 stages, stdlib-only)
 fixtures/        8 canonical scenarios
 policies/        example gate pre-authorizations
-tests/           48 automated tests
+tests/           51 automated tests
 samples/         completed assessments rendered from fixtures
 docs/            architecture, schema, evidence model, gates, severity, fixtures
 ```
